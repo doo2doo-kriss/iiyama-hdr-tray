@@ -20,7 +20,7 @@ jobs:
         with:
           go-version-file: go.mod
 
-      - name: Validate source and build portable EXE
+      - name: Validate source and build app for installer
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
@@ -73,20 +73,21 @@ jobs:
       - name: Generate SHA-256 checksums
         shell: pwsh
         run: |
-          $files = @('dist/IiyamaHDRTray.exe','dist/IiyamaHDRTray_1.8.1_Setup.exe')
+          $files = @('dist/IiyamaHDRTray_1.8.1_Setup.exe')
           $lines = foreach ($f in $files) {
             if (-not (Test-Path $f)) { throw "Missing release file: $f" }
             $hash = (Get-FileHash $f -Algorithm SHA256).Hash.ToLowerInvariant()
             "$hash  $(Split-Path $f -Leaf)"
           }
           $lines | Set-Content -Path 'dist/SHA256SUMS.txt' -Encoding ascii
+          # App executable is packaged inside Setup; do not distribute portable EXE.
+          Remove-Item -LiteralPath 'dist/IiyamaHDRTray.exe' -Force
 
-      - name: Upload beta binaries (manual review before public release)
+      - name: Upload installer only (manual review before public release)
         uses: actions/upload-artifact@v4
         with:
           name: iiyama-hdr-tray-v1.8.1-beta-windows-x64
           path: |
-            dist/IiyamaHDRTray.exe
             dist/IiyamaHDRTray_1.8.1_Setup.exe
             dist/SHA256SUMS.txt
           if-no-files-found: error
