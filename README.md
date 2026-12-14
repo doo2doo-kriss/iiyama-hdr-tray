@@ -24,7 +24,6 @@ A small tray utility designed for **iiyama G-Master GOB2701QSC-B1 Titan Falcon**
 For the first public test, use **Releases → v1.8.1-beta** (after the release is published) to obtain:
 
 - `IiyamaHDRTray_1.8.1_Setup.exe` — dark Inno Setup 7 installer, per-user install, optional auto-start.
-- `IiyamaHDRTray.exe` — portable app.
 - `SHA256SUMS.txt` — file hashes to compare with the downloads.
 
 **Do not download an EXE from random mirrors.** Releases should be built from the public source by the included workflow and reviewed before publication.
@@ -33,7 +32,7 @@ For the first public test, use **Releases → v1.8.1-beta** (after the release i
 
 1. Windows 11 x64, monitor GOB2701QSC-B1 connected, DDC/CI enabled.
 2. Confirm that your monitor's **exact unit** is compatible; `0xE9` is an undocumented command. A Yes/No acknowledgement in the app is not a hardware compatibility test.
-3. Install or run portable EXE; the app asks for explicit acknowledgement before enabling writes.
+3. Install using the Setup EXE; the app asks for explicit acknowledgement before enabling writes.
 4. Verify `Win + Alt + B` and make sure HDR switches both ways. Test manual OSD changes too.
 
 If the monitor repeatedly disconnects from DDC/CI, shows unexpected behavior, or Windows Defender raises an alert, stop the program. **Never disable antivirus to run it.**
@@ -52,7 +51,7 @@ go build -trimpath -ldflags '-H windowsgui -s -w' -o dist/IiyamaHDRTray.exe .
 & 'C:\Program Files\Inno Setup 7\ISCC.exe' installer.iss
 ```
 
-A Windows GitHub Actions build is included in `.github/workflows/build-windows.yml`. The workflow builds the app and dark installer, generates checksums and stores artifacts. **It does not publish to Releases automatically.** This allows manual review of files and antivirus results before a public release.
+A Windows GitHub Actions build is included in `.github/workflows/build-windows.yml`. The workflow builds the app for inclusion in the dark installer, generates the installer's checksum, and uploads only the installer and checksum. **It does not publish to Releases automatically.** This allows manual review of files and antivirus results before a public release.
 
 ## Privacy and uninstall
 
