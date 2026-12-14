@@ -1,0 +1,92 @@
+name: Build Windows beta
+
+on:
+  workflow_dispatch:
+  push:
+    tags: [ 'v*' ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - name: Validate source and build portable EXE
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:GOOS = 'windows'
+          $env:GOARCH = 'amd64'
+          $env:CGO_ENABLED = '0'
+          New-Item -ItemType Directory -Force dist | Out-Null
+          go vet ./...
+          if ($LASTEXITCODE -ne 0) { throw 'go vet failed' }
+          go build -trimpath -ldflags '-H windowsgui -s -w' -o dist/IiyamaHDRTray.exe .
+          if ($LASTEXITCODE -ne 0) { throw 'go build failed' }
+          if (-not (Test-Path dist/IiyamaHDRTray.exe)) { throw 'EXE missing' }
+
+      - name: Install official signed Inno Setup 7.1.1
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $url = 'https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe'
+          $target = Join-Path $env:RUNNER_TEMP 'innosetup-7.1.1-x64.exe'
+          Invoke-WebRequest -Uri $url -OutFile $target
+          $signature = Get-AuthenticodeSignature -FilePath $target
+          if ($signature.Status -ne 'Valid' -or
+              -not $signature.SignerCertificate -or
+              $signature.SignerCertificate.Subject -notmatch 'Pyrsys B\.V\.') {
+            throw "Inno Setup signature verification failed: $($signature.Status) / $($signature.SignerCertificate.Subject)"
+          }
+          $installer = Start-Process -FilePath $target -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/CURRENTUSER') -Wait -PassThru
+          if ($installer.ExitCode -ne 0) { throw "Inno Setup installation failed: exit code $($installer.ExitCode)" }
+
+      - name: Compile dark installer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $locations = @(
+            (Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 7\ISCC.exe'),
+            (Join-Path $env:LOCALAPPDATA 'Inno Setup 7\ISCC.exe'),
+            'C:\Program Files\Inno Setup 7\ISCC.exe',
+            'C:\Program Files (x86)\Inno Setup 7\ISCC.exe'
+          )
+          $iscc = $locations | Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $iscc) {
+            $candidate = Get-ChildItem -Path $env:LOCALAPPDATA -Filter ISCC.exe -Recurse -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match 'Inno Setup 7' } | Select-Object -First 1
+            if ($candidate) { $iscc = $candidate.FullName }
+          }
+          if (-not $iscc) { throw 'Inno Setup 7 ISCC.exe not found' }
+          & $iscc 'installer.iss'
+          if ($LASTEXITCODE -ne 0) { throw 'Inno Setup compile failed' }
+          if (-not (Test-Path 'dist/IiyamaHDRTray_1.8.1_Setup.exe')) { throw 'Setup.exe missing' }
+
+      - name: Generate SHA-256 checksums
+        shell: pwsh
+        run: |
+          $files = @('dist/IiyamaHDRTray.exe','dist/IiyamaHDRTray_1.8.1_Setup.exe')
+          $lines = foreach ($f in $files) {
+            if (-not (Test-Path $f)) { throw "Missing release file: $f" }
+            $hash = (Get-FileHash $f -Algorithm SHA256).Hash.ToLowerInvariant()
+            "$hash  $(Split-Path $f -Leaf)"
+          }
+          $lines | Set-Content -Path 'dist/SHA256SUMS.txt' -Encoding ascii
+
+      - name: Upload beta binaries (manual review before public release)
+        uses: actions/upload-artifact@v4
+        with:
+          name: iiyama-hdr-tray-v1.8.1-beta-windows-x64
+          path: |
+            dist/IiyamaHDRTray.exe
+            dist/IiyamaHDRTray_1.8.1_Setup.exe
+            dist/SHA256SUMS.txt
+          if-no-files-found: error

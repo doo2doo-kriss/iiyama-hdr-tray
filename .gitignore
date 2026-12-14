@@ -1,0 +1,17 @@
+# Compiled outputs / build artifacts
+/dist/
+/output/
+*.exe
+*.msi
+*.log
+*.tmp
+
+# Editors and local machine state
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+settings.ini
+hdr_sync.log
+hdr_tray_crash.log
+hdr_e9_potwierdzony.txt
