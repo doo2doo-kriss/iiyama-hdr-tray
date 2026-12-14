@@ -23,7 +23,6 @@ Mała aplikacja do zasobnika Windows, przygotowana dla monitora **iiyama G-Maste
 Po opublikowaniu wydania pobierz pliki w **Releases → v1.8.1-beta**:
 
 - `IiyamaHDRTray_1.8.1_Setup.exe` — klasyczny ciemny instalator Inno Setup 7 z wyborem katalogu i autostartu.
-- `IiyamaHDRTray.exe` — program przenośny, bez instalacji.
 - `SHA256SUMS.txt` — sumy kontrolne plików.
 
 Przed pierwszym użyciem **potwierdź zgodność swojego egzemplarza monitora**. Samo kliknięcie „Tak” na pytanie w aplikacji nie dowodzi kompatybilności. Włącz DDC/CI w monitorze, sprawdź przełączanie w obie strony i ręczną zmianę HDR. Przy nietypowym zachowaniu monitora zatrzymaj program.
@@ -32,7 +31,7 @@ Jeżeli Windows Defender wykryje zagrożenie, **nie dodawaj wyjątku** — zatrz
 
 ## Budowanie i publikacja
 
-Do kompilacji: Go 1.23+ i Inno Setup **7**. Workflow w `.github/workflows/build-windows.yml` buduje EXE aplikacji, instalator i sumy SHA-256. Po kontroli artefaktów utwórz wydanie **Pre-release**. Workflow nie publikuje plików automatycznie.
+Do kompilacji: Go 1.23+ i Inno Setup **7**. Workflow w `.github/workflows/build-windows.yml` buduje aplikację na potrzeby instalatora, a do pobrania udostępnia wyłącznie instalator i jego sumę SHA-256. Po kontroli artefaktów utwórz wydanie **Pre-release**. Workflow nie publikuje plików automatycznie.
 
 Zobacz [GITHUB_PUBLISH_PL.md](GITHUB_PUBLISH_PL.md), jeśli zakładasz pierwsze repozytorium.
 
