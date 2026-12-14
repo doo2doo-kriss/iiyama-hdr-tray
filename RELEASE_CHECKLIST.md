@@ -14,5 +14,6 @@ Before pressing **Publish release**, verify each item on a real Windows 11 x64 s
 - [ ] Windows Defender scan of both EXEs completes without unresolved alerts; investigate detections instead of whitelisting.
 - [ ] Review language text and installer UI on Windows with both Polish and English selected.
 - [ ] Check the Actions workflow build, generated SHA256SUMS, and compare the EXE hashes against downloaded assets.
-- [ ] Use **Pre-release** and mention: unofficial project, one tested monitor unit, undocumented VCP 0xE9, unsigned software, no independent security audit.
+- [ ] The public README and release description clearly say **AI-assisted / vibe-coded** and link to AI_DISCLOSURE.md; do not imply an independent code audit.
+- [ ] Use **Pre-release** and mention: AI-assisted/vibe-coded, unofficial project, one tested monitor unit, undocumented VCP 0xE9, unsigned software, no independent security audit.
 - [ ] Confirm the MIT license and artwork distribution rights with the repository owner.

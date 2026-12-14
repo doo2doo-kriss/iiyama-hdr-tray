@@ -2,7 +2,9 @@
 
 **Unofficial community project · v1.8.1 beta · Windows 11 x64**
 
-[Instrukcja po polsku](README_PL.md) · [Security notes](SECURITY.md) · [Release checklist](RELEASE_CHECKLIST.md)
+[Instrukcja po polsku](README_PL.md) · [AI development disclosure](AI_DISCLOSURE.md) · [Security notes](SECURITY.md) · [Release checklist](RELEASE_CHECKLIST.md)
+
+> **🤖 AI-VIBE-CODED PROJECT.** Much of this application and its installer was generated with AI assistance, guided and tested iteratively by a human project owner. It has **not** undergone independent code review or security auditing. This is experimental software that controls a monitor using an undocumented DDC/CI command. [Read the full disclosure](AI_DISCLOSURE.md).
 
 A small tray utility designed for **iiyama G-Master GOB2701QSC-B1 Titan Falcon**. It watches Windows HDR state and attempts to synchronize the monitor's HDR mode via DDC/CI.
 

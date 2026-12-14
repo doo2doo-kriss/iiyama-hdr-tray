@@ -2,7 +2,9 @@
 
 **Nieoficjalny projekt społecznościowy · v1.8.1 beta · Windows 11 x64**
 
-[English README](README.md) · [Bezpieczeństwo](SECURITY.md) · [Lista kontroli przed publikacją](RELEASE_CHECKLIST.md)
+[English README](README.md) · [Informacja o użyciu AI](AI_DISCLOSURE.md) · [Bezpieczeństwo](SECURITY.md) · [Lista kontroli przed publikacją](RELEASE_CHECKLIST.md)
+
+> **🤖 PROJEKT AI VIBE-CODED.** Znaczna część kodu aplikacji i instalatora powstała z pomocą AI, według wskazówek człowieka i z jego testami na własnym sprzęcie. Kod **nie przeszedł niezależnego przeglądu ani audytu bezpieczeństwa**. To eksperymentalne oprogramowanie sterujące monitorem za pomocą nieudokumentowanej komendy DDC/CI. [Szczegóły](AI_DISCLOSURE.md).
 
 Mała aplikacja do zasobnika Windows, przygotowana dla monitora **iiyama G-Master GOB2701QSC-B1 Titan Falcon**. Sprawdza HDR Windows i synchronizuje tryb HDR monitora przez DDC/CI.
 

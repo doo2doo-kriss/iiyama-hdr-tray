@@ -21,7 +21,7 @@
 1. W repozytorium: **Releases → Draft a new release**.
 2. Wybierz **Create new tag** `v1.8.1-beta` (z gałęzi main).
 3. Tytuł: `iiyama HDR Tray v1.8.1 Beta`.
-4. Opisz ograniczenia: nieoficjalna aplikacja, komenda 0xE9 nieudokumentowana, tylko jeden testowany egzemplarz, pliki niepodpisane.
+4. Opisz ograniczenia: **AI-assisted / vibe-coded**, nieoficjalna aplikacja, komenda 0xE9 nieudokumentowana, tylko jeden testowany egzemplarz, pliki niepodpisane. Dodaj link do `AI_DISCLOSURE.md`.
 5. Dodaj do sekcji Assets trzy pliki z artefaktu: `IiyamaHDRTray_1.8.1_Setup.exe`, `IiyamaHDRTray.exe`, `SHA256SUMS.txt`.
 6. Zaznacz **Set as a pre-release**. Sprawdź treść i dopiero wtedy kliknij **Publish release**.
 

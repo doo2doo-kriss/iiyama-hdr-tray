@@ -1,5 +1,7 @@
 # Security policy (beta)
 
+**AI-assisted / vibe-coded software:** Much of the source and installer was AI-generated with human direction and testing on one device. The code has not been independently reviewed or security-audited. AI generation is not a security guarantee. See [AI_DISCLOSURE.md](AI_DISCLOSURE.md).
+
 **This is an experimental utility that sends an undocumented DDC/CI write to a physical monitor.** The command `0xE9` was verified on one GOB2701QSC-B1 unit. There is no guarantee of compatibility with any other hardware/firmware revision.
 
 - Do not use the utility on other monitor models or without verified device compatibility.

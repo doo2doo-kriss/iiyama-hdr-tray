@@ -2,6 +2,8 @@
 
 First public beta of the **unofficial** iiyama HDR Tray utility for Windows 11 x64 and the G-Master GOB2701QSC-B1 Titan Falcon monitor.
 
+**🤖 AI-assisted / vibe-coded:** Most of the implementation was developed with AI assistance, with direction and hands-on tests by a human. It has not been independently code-reviewed or security-audited; please treat this beta as experimental. See [AI_DISCLOSURE.md](AI_DISCLOSURE.md).
+
 **Highlights**
 - HDR synchronization with Windows using experimental DDC/CI VCP `0xE9`.
 - Native precompiled Windows app; English/Polish, dark UI, system tray, optional startup.

@@ -2,6 +2,8 @@
 
 ## v1.8.1-beta — first public beta candidate
 
+- Added prominent AI-assisted / vibe-coded disclosure to release documentation; no changes to application behavior.
+
 - English is the default language for new installs. Polish can be selected in-app and in the installer.
 - Dark one-window Status/Settings UI, simpler tray and About text.
 - Native Windows EXE; no PowerShell required during app runtime.
