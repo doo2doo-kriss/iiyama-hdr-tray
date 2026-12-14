@@ -11,9 +11,9 @@ Before pressing **Publish release**, verify each item on a real Windows 11 x64 s
 - [ ] Manual HDR changes in monitor OSD do not force a reverse write or crash.
 - [ ] Temporary DDC/CI disconnect, FreeSync/VRR, sleep/wake, and unplug/replug do not cause unexpected writes.
 - [ ] The app refuses to write when the monitor is not uniquely identified.
-- [ ] Windows Defender scan of both EXEs completes without unresolved alerts; investigate detections instead of whitelisting.
+- [ ] Windows Defender scan of the Setup EXE and the installed app EXE completes without unresolved alerts; investigate detections instead of whitelisting.
 - [ ] Review language text and installer UI on Windows with both Polish and English selected.
-- [ ] Check the Actions workflow build, generated SHA256SUMS, and compare the EXE hashes against downloaded assets.
+- [ ] Check the Actions workflow build, generated SHA256SUMS, and compare the installer EXE hash against downloaded assets.
 - [ ] The public README and release description clearly say **AI-assisted / vibe-coded** and link to AI_DISCLOSURE.md; do not imply an independent code audit.
 - [ ] Use **Pre-release** and mention: AI-assisted/vibe-coded, unofficial project, one tested monitor unit, undocumented VCP 0xE9, unsigned software, no independent security audit.
 - [ ] Confirm the MIT license and artwork distribution rights with the repository owner.
