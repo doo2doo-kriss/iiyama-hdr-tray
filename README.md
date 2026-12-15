@@ -21,7 +21,9 @@ A small tray utility designed for **iiyama G-Master GOB2701QSC-B1 Titan Falcon**
 
 ## Download
 
-For the first public test, use **Releases → v1.8.1-beta** (after the release is published) to obtain:
+[Download the beta installer](https://github.com/doo2doo-kriss/iiyama-hdr-tray/releases/download/v1.8.1-beta/IiyamaHDRTray_1.8.1_Setup.exe) · [Release notes and SHA-256 checksum](https://github.com/doo2doo-kriss/iiyama-hdr-tray/releases/tag/v1.8.1-beta) · [Report a bug](https://github.com/doo2doo-kriss/iiyama-hdr-tray/issues/new?template=bug_report.md)
+
+The release includes:
 
 - `IiyamaHDRTray_1.8.1_Setup.exe` — dark Inno Setup 7 installer, per-user install, optional auto-start.
 - `SHA256SUMS.txt` — file hashes to compare with the downloads.
