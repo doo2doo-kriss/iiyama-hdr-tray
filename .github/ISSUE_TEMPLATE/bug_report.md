@@ -1,6 +1,6 @@
 ---
 name: Bug report
-description: Report a reproducible problem without personal information
+about: Report a reproducible problem without personal information
 labels: bug
 ---
 
