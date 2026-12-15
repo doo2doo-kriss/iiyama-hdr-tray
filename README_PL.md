@@ -20,7 +20,9 @@ Mała aplikacja do zasobnika Windows, przygotowana dla monitora **iiyama G-Maste
 
 ## Pobieranie i instalacja
 
-Po opublikowaniu wydania pobierz pliki w **Releases → v1.8.1-beta**:
+[Pobierz instalator bety](https://github.com/doo2doo-kriss/iiyama-hdr-tray/releases/download/v1.8.1-beta/IiyamaHDRTray_1.8.1_Setup.exe) · [Opis wydania i suma SHA-256](https://github.com/doo2doo-kriss/iiyama-hdr-tray/releases/tag/v1.8.1-beta) · [Zgłoś błąd](https://github.com/doo2doo-kriss/iiyama-hdr-tray/issues/new?template=bug_report.md)
+
+Wydanie zawiera:
 
 - `IiyamaHDRTray_1.8.1_Setup.exe` — klasyczny ciemny instalator Inno Setup 7 z wyborem katalogu i autostartu.
 - `SHA256SUMS.txt` — sumy kontrolne plików.
