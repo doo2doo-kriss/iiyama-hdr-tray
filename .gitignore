@@ -15,3 +15,6 @@ settings.ini
 hdr_sync.log
 hdr_tray_crash.log
 hdr_e9_potwierdzony.txt
+
+/target/
+/assets/[123].ico

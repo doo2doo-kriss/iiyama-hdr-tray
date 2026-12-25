@@ -3,6 +3,7 @@ name: Build Windows beta
 on:
   workflow_dispatch:
   push:
+    branches: [main, rust-v2-beta]
     tags: [ 'v*' ]
 
 permissions:
@@ -15,24 +16,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Go
-        uses: actions/setup-go@v5
-        with:
-          go-version-file: go.mod
-
-      - name: Validate source and build app for installer
+      - name: Test and build Rust app
         shell: pwsh
         run: |
-          $ErrorActionPreference = 'Stop'
-          $env:GOOS = 'windows'
-          $env:GOARCH = 'amd64'
-          $env:CGO_ENABLED = '0'
+          rustup default stable
+          if ($LASTEXITCODE) { throw 'Rust unavailable' }
+          cargo test --locked --offline
+          if ($LASTEXITCODE) { throw 'Tests failed' }
+          cargo build --locked --release --offline
+          if ($LASTEXITCODE) { throw 'Rust build failed' }
           New-Item -ItemType Directory -Force dist | Out-Null
-          go vet ./...
-          if ($LASTEXITCODE -ne 0) { throw 'go vet failed' }
-          go build -trimpath -ldflags '-H windowsgui -s -w' -o dist/IiyamaHDRTray.exe .
-          if ($LASTEXITCODE -ne 0) { throw 'go build failed' }
-          if (-not (Test-Path dist/IiyamaHDRTray.exe)) { throw 'EXE missing' }
+          Copy-Item target/release/IiyamaHDRTray.exe dist/
 
       - name: Install official signed Inno Setup 7.1.1
         shell: pwsh
@@ -68,12 +62,12 @@ jobs:
           if (-not $iscc) { throw 'Inno Setup 7 ISCC.exe not found' }
           & $iscc 'installer.iss'
           if ($LASTEXITCODE -ne 0) { throw 'Inno Setup compile failed' }
-          if (-not (Test-Path 'dist/IiyamaHDRTray_1.8.1_Setup.exe')) { throw 'Setup.exe missing' }
+          if (-not (Test-Path 'dist/IiyamaHDRTray_2.0.0_Setup.exe')) { throw 'Setup.exe missing' }
 
       - name: Generate SHA-256 checksums
         shell: pwsh
         run: |
-          $files = @('dist/IiyamaHDRTray_1.8.1_Setup.exe')
+          $files = @('dist/IiyamaHDRTray_2.0.0_Setup.exe')
           $lines = foreach ($f in $files) {
             if (-not (Test-Path $f)) { throw "Missing release file: $f" }
             $hash = (Get-FileHash $f -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -86,8 +80,9 @@ jobs:
       - name: Upload installer only (manual review before public release)
         uses: actions/upload-artifact@v4
         with:
-          name: iiyama-hdr-tray-v1.8.1-beta-windows-x64
+          name: iiyama-hdr-tray-v2.0.0-beta-windows-x64
           path: |
-            dist/IiyamaHDRTray_1.8.1_Setup.exe
+            dist/IiyamaHDRTray_2.0.0_Setup.exe
             dist/SHA256SUMS.txt
           if-no-files-found: error
+

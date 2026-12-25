@@ -1,11 +1,11 @@
-; iiyama HDR Tray 1.8.1 — premium Inno Setup dark installer
+; iiyama HDR Tray 2.0.0 — premium Inno Setup dark installer
 ; Requires Inno Setup 7.x. Validate the built installer on Windows before release.
 ; Installation is per-user. No administrator rights, no PowerShell, no compiling
 ; the app, no networking and no changes to other applications' startup entries.
 ; Unofficial community project, not affiliated with iiyama.
 
 #define MyAppName "iiyama HDR Tray"
-#define MyAppVersion "1.8.1"
+#define MyAppVersion "2.0.0"
 #define MyAppExe "IiyamaHDRTray.exe"
 #define MyAppId "iiyamaHDRTray_Community"
 
@@ -29,16 +29,17 @@ ShowLanguageDialog=yes
 ; Clean, native dark UI. Requires Inno Setup 6.6+ / 7.x.
 WizardStyle=modern dark polar includetitlebar hidebevels
 WizardSizePercent=125,120
-WizardImageFile=assets\welcome.png
-WizardSmallImageFile=assets\header.png
-WizardImageBackColor=#0D1726
-WizardSmallImageBackColor=#102031
+
+
+
+
 SetupIconFile=assets\app.ico
 UninstallDisplayIcon={app}\{#MyAppExe}
 Compression=lzma2
 SolidCompression=yes
 OutputDir=dist
-OutputBaseFilename=IiyamaHDRTray_1.8.1_Setup
+OutputBaseFilename=IiyamaHDRTray_2.0.0_Setup
+AppMutex=Local\IiyamaHDRTray_V1
 CloseApplications=yes
 RestartApplications=no
 
@@ -136,3 +137,5 @@ begin
     { Keep settings.ini and logs for a future reinstall. }
   end;
 end;
+
+
