@@ -19,7 +19,7 @@ jobs:
       - name: Test and build Rust app
         shell: pwsh
         run: |
-          rustup default stable
+          rustc --version
           if ($LASTEXITCODE) { throw 'Rust unavailable' }
           cargo test --locked --offline
           if ($LASTEXITCODE) { throw 'Tests failed' }
@@ -77,7 +77,7 @@ jobs:
             $result = Start-Process $setup -ArgumentList $argsList -Wait -PassThru
             if ($result.ExitCode -ne 0) { throw "Setup exit $($result.ExitCode)" }
             if ((Get-FileHash $app).Hash -ne (Get-FileHash dist/IiyamaHDRTray.exe).Hash) { throw 'Installed EXE mismatch' }
-            $start = Get-ItemPropertyValue $runKey IiyamaHDRTray -ErrorAction SilentlyContinue
+            $start = (Get-ItemProperty -LiteralPath $runKey -ErrorAction SilentlyContinue).IiyamaHDRTray
             if ($task -eq 'autostart' -and $start -ne ('"' + $app + '"')) { throw 'Startup entry missing' }
             if ($task -eq '!autostart' -and $start) { throw 'Startup entry not cleared' }
           }
@@ -106,5 +106,6 @@ jobs:
             dist/IiyamaHDRTray_2.0.0_Setup.exe
             dist/SHA256SUMS.txt
           if-no-files-found: error
+
 
 
