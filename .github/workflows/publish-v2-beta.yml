@@ -1,0 +1,47 @@
+name: Publish reviewed v2.0.0 beta artifact
+on:
+  push:
+    branches: [publish-v2-0-0-beta]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify the tested package and publish the prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: doo2doo-kriss/iiyama-hdr-tray
+          TARGET: 5e3ba39349fdd241d365220c6bcf566c5ab81f46
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/$GH_REPO/actions/runs/51704953688 --jq '.head_sha + ":" + .conclusion')" = "$TARGET:success"
+          gh api repos/$GH_REPO/actions/artifacts/17816482349/zip > package.zip
+          echo '491039c4d12f64337d8f14f34bbe817c128c9db36fe5d49c5861d1eac9af7bee  package.zip' | sha256sum --check
+          exe=IiyamaHDRTray_2.0.0_Setup.exe
+          unzip package.zip "$exe" SHA256SUMS.txt
+          sha256sum --check --strict SHA256SUMS.txt
+          hash=$(sha256sum "$exe" | cut -d' ' -f1)
+          grep -Fqx "$hash  $exe" <(tr -d '\r' < SHA256SUMS.txt)
+          cat > notes.md <<'END'
+          **Experimental Windows 11 x64 release for the iiyama G-Master GOB2701QSC-B1 Titan Falcon.**
+
+          ### Changes
+          - Rewritten in Rust with a native dark dashboard, English and Polish controls, and new status icons.
+          - Identifies the display by its Windows device path and model instead of requiring a 280 Hz reading. This should improve detection with FreeSync.
+          - Stops periodic DDC/CI polling and blocks new monitor requests when Windows reports a dimmed or inactive display.
+          - The dashboard shows the last monitor reading. Choose **Check monitor** to refresh it after a manual OSD change.
+
+          ### Installation
+          Exit the old tray app, download **IiyamaHDRTray_2.0.0_Setup.exe**, verify its SHA-256 against **SHA256SUMS.txt**, then run Setup. Choose your folder, language and startup preference. The installer is unsigned.
+
+          ### Before enabling sync
+          This unofficial AI-assisted project uses an undocumented DDC/CI command (0xE9). Enable sync only on a verified compatible unit. Enabling it can change the monitor HDR setting immediately.
+
+          Automated Windows installation, reinstallation, startup settings and removal tests passed. Physical HDR writes, extended VRR operation, display timeout behavior and upgrades from 1.8.1 still need real-world validation.
+
+          ### Installer SHA-256
+          END
+          echo "    $hash" >> notes.md
+          gh release create v2.0.0-beta "$exe" SHA256SUMS.txt --target "$TARGET" --title "iiyama HDR Tray 2.0.0 Beta" --prerelease --notes-file notes.md
