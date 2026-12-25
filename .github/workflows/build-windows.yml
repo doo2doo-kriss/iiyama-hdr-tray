@@ -64,6 +64,27 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Inno Setup compile failed' }
           if (-not (Test-Path 'dist/IiyamaHDRTray_2.0.0_Setup.exe')) { throw 'Setup.exe missing' }
 
+      - name: Verify install, upgrade and removal on the disposable runner
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $folder = Join-Path $env:RUNNER_TEMP 'HDR Tray smoke'
+          $app = Join-Path $folder 'IiyamaHDRTray.exe'
+          $setup = (Resolve-Path 'dist/IiyamaHDRTray_2.0.0_Setup.exe').Path
+          $runKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+          foreach ($task in @('autostart','!autostart')) {
+            $argsList = @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/LANG=polish',"/TASKS=$task",('/DIR="' + $folder + '"'))
+            $result = Start-Process $setup -ArgumentList $argsList -Wait -PassThru
+            if ($result.ExitCode -ne 0) { throw "Setup exit $($result.ExitCode)" }
+            if ((Get-FileHash $app).Hash -ne (Get-FileHash dist/IiyamaHDRTray.exe).Hash) { throw 'Installed EXE mismatch' }
+            $start = Get-ItemPropertyValue $runKey IiyamaHDRTray -ErrorAction SilentlyContinue
+            if ($task -eq 'autostart' -and $start -ne ('"' + $app + '"')) { throw 'Startup entry missing' }
+            if ($task -eq '!autostart' -and $start) { throw 'Startup entry not cleared' }
+          }
+          $uninstall = Join-Path $folder 'unins000.exe'
+          $result = Start-Process $uninstall -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
+          if ($result.ExitCode -ne 0 -or (Test-Path $app)) { throw 'Uninstall failed' }
+
       - name: Generate SHA-256 checksums
         shell: pwsh
         run: |
@@ -85,4 +106,5 @@ jobs:
             dist/IiyamaHDRTray_2.0.0_Setup.exe
             dist/SHA256SUMS.txt
           if-no-files-found: error
+
 
